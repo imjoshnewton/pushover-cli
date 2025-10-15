@@ -14,8 +14,46 @@ A lightweight, standalone CLI tool to send push notifications via the [Pushover 
 ## Prerequisites
 
 1. **Pushover Account**: Create an account at [pushover.net](https://pushover.net) ($5 one-time fee for iOS app)
-2. **Pushover Application**: Create an application in your Pushover dashboard to get an API token
-3. **Go** (for building): Install from [go.dev](https://go.dev) (only needed for building, not for using the binary)
+2. **Go** (for building): Install from [go.dev](https://go.dev) (only needed for building, not for using the binary)
+
+## Getting Started
+
+Before installing the CLI, you need to set up your Pushover credentials:
+
+### Step 1: Get Your Pushover User Key
+
+1. Log in to [pushover.net](https://pushover.net)
+2. Your **User Key** is displayed on your dashboard home page
+3. Copy this key - you'll need it for `PUSHOVER_USER`
+
+### Step 2: Create a Pushover Application
+
+1. Go to [Create an Application/API Token](https://pushover.net/apps/build)
+2. Fill in the application details:
+   - **Name**: e.g., "Pushover CLI" or "Claude Code Notifications"
+   - **Type**: Application
+   - **Description**: Optional
+   - **URL**: Optional
+   - **Icon**: Optional
+3. Click "Create Application"
+4. Copy the **API Token/Key** - you'll need it for `PUSHOVER_TOKEN`
+
+### Step 3: Set Environment Variables
+
+Add these to your `~/.zshrc` or `~/.bashrc`:
+
+```bash
+export PUSHOVER_TOKEN="your_api_token_from_step_2"
+export PUSHOVER_USER="your_user_key_from_step_1"
+```
+
+Then reload your shell:
+
+```bash
+source ~/.zshrc  # or ~/.bashrc
+```
+
+**Important**: You must complete this step before using the CLI tool!
 
 ## Installation
 
@@ -46,21 +84,6 @@ make build
 ```
 
 The binary will be in `build/pushover`. You can copy it anywhere you like.
-
-### Environment Setup
-
-Add these environment variables to your `~/.zshrc` or `~/.bashrc`:
-
-```bash
-export PUSHOVER_TOKEN="your_app_token_here"
-export PUSHOVER_USER="your_user_key_here"
-```
-
-Then reload your shell:
-
-```bash
-source ~/.zshrc  # or ~/.bashrc
-```
 
 ## Usage
 
@@ -193,10 +216,11 @@ The `-ldflags="-s -w"` flags strip debug information to make the binary smaller.
 
 ### "PUSHOVER_TOKEN and PUSHOVER_USER environment variables must be set"
 
-Make sure you've:
-1. Created a Pushover application and copied your API token
-2. Added the environment variables to your shell configuration file
-3. Reloaded your shell with `source ~/.zshrc` or `source ~/.bashrc`
+You need to configure your Pushover credentials first. See the **[Getting Started](#getting-started)** section for detailed instructions on:
+1. Getting your Pushover User Key
+2. Creating a Pushover Application to get an API Token
+3. Setting up the environment variables
+4. Reloading your shell
 
 ### "command not found: pushover"
 
